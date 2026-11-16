@@ -5,7 +5,7 @@ import 'package:service_24/constant/text.dart';
 import 'package:service_24/view/onboarding/onboarding3.dart';
 import '../../constant/string.dart';
 import '../widget/indicator.dart';
-import '../widget/onboarding_button.dart';
+import '../widget/Custom_button.dart';
 
 class Onboarding2 extends StatelessWidget {
   const Onboarding2({super.key});
@@ -27,7 +27,7 @@ class Onboarding2 extends StatelessWidget {
               SizedBox(height: 60,),
               CustomPageIndicator(currentIndex: 1,),
               SizedBox(height: 100,),
-              OnboardingButton(text: 'Next', onTap: () { Get.to(()=> Onboarding3());}),
+              CustomButton(text: 'Next', onTap: () { Get.to(()=> Onboarding3());}),
             ],
           ),
         ),

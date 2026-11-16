@@ -31,16 +31,14 @@ class CustomServiceItem extends StatelessWidget {
               color: iconColor,
             ),
           ),
-
           const SizedBox(height: 8),
-
           Text(
             name,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 16,
               fontWeight: FontWeight.w500,
               color: Color(0xFF292929),
             ),

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
-// import 'package:google_fonts/google_fonts.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 
 class SmallText extends StatelessWidget {
   final String text;
@@ -19,7 +20,7 @@ class SmallText extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: TextStyle(
+      style: GoogleFonts.poppins(
         fontSize: fontSize,
         color: color,
       ),
@@ -48,7 +49,7 @@ class MediumText extends StatelessWidget {
     return Text(
       text,
       textAlign: textAlign,
-      style: TextStyle(
+      style: GoogleFonts.poppins(
         fontWeight: fontWeight,
         fontSize: fontSize,
         letterSpacing: letterSpacing,
@@ -76,7 +77,7 @@ class DescriptionText extends StatelessWidget {
     return Text(
       text,
       textAlign: textAlign,
-      style: TextStyle(
+      style: GoogleFonts.poppins(
         fontSize: fontSize,
         color: const Color(0xFF6B7280),
         letterSpacing: letterSpacing,//-0.48

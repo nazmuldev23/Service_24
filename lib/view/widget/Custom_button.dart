@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../constant/colors.dart';
 
-class OnboardingButton extends StatelessWidget {
+class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onTap;
-  const OnboardingButton({
+  const CustomButton({
     super.key, required this.text, required this.onTap,
   });
 
@@ -39,7 +40,7 @@ class OnboardingButton extends StatelessWidget {
           ),
           child: Text(
             text,
-            style: TextStyle(
+            style: GoogleFonts.poppins(
               fontSize: 16,
               fontWeight: FontWeight.w600,
             ),

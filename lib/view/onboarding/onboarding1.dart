@@ -5,7 +5,7 @@ import 'package:service_24/view/onboarding/onboarding2.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/view/widget/service_categoris.dart';
 import '../widget/indicator.dart';
-import '../widget/onboarding_button.dart';
+import '../widget/Custom_button.dart';
 
 class Onboarding1 extends StatelessWidget {
   const Onboarding1({super.key});
@@ -57,7 +57,7 @@ class Onboarding1 extends StatelessWidget {
               SizedBox(height: 60,),
               CustomPageIndicator(currentIndex: 0,),
               SizedBox(height: 100,),
-              OnboardingButton(text: 'Get Start', onTap: () { Get.to(()=>Onboarding2()); },),
+              CustomButton(text: 'Get Start', onTap: () { Get.to(()=>Onboarding2()); },),
 
             ],
           ),

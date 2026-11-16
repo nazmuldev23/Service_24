@@ -5,7 +5,7 @@ import 'package:service_24/view/auth/welcome_screen.dart';
 import '../../constant/string.dart';
 import '../../constant/text.dart';
 import '../widget/indicator.dart';
-import '../widget/onboarding_button.dart';
+import '../widget/Custom_button.dart';
 
 class Onboarding3 extends StatelessWidget {
   const Onboarding3({super.key});
@@ -26,7 +26,7 @@ class Onboarding3 extends StatelessWidget {
               SizedBox(height: 60,),
               CustomPageIndicator(currentIndex: 2,),
               SizedBox(height: 100,),
-              OnboardingButton(text: 'Next', onTap: () {
+              CustomButton(text: 'Next', onTap: () {
                 Get.to(()=> WelcomeScreen());
               }),
             ],
