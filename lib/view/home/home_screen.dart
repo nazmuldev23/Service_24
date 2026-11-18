@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/constant/colors.dart';
 
+import '../widget/banner_slider.dart';
 import '../widget/search_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -64,8 +65,10 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
+            spacing: 10,
             children: [
-              CustomSearchBar()
+              CustomSearchBar(),
+              CustomBannerSlider(),
             ],
           ),
         ),

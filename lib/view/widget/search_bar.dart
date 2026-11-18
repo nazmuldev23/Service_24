@@ -32,9 +32,7 @@ class CustomSearchBar extends StatelessWidget {
             color: Colors.grey,
             size: 25,
           ),
-
           const SizedBox(width: 10),
-
           Expanded(
             child: TextField(
               controller: controller,
@@ -46,7 +44,6 @@ class CustomSearchBar extends StatelessWidget {
               ),
             ),
           ),
-
           GestureDetector(
             onTap: onFilterTap,
             child: const Icon(
