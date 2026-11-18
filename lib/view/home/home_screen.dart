@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/constant/colors.dart';
-
+import 'package:service_24/constant/text.dart';
 import '../widget/banner_slider.dart';
+import '../widget/custom_categories_card.dart';
 import '../widget/search_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -13,23 +14,41 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final List<Map<String, dynamic>> categories = [
+    {'icon': Icons.cleaning_services, 'name': 'Cleaning'},
+    {'icon': Icons.plumbing, 'name': 'Plumbing'},
+    {'icon': Icons.electrical_services, 'name': 'Electrician'},
+    {'icon': Icons.format_paint, 'name': 'Painting'},
+    {'icon': Icons.home_repair_service, 'name': 'Repair'},
+    {'icon': Icons.local_shipping, 'name': 'Shifting'},
+    {'icon': Icons.ac_unit, 'name': 'AC Service'},
+    {'icon': Icons.more_horiz, 'name': 'Others'},
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
+        leading: IconButton(onPressed: (){}, icon: Icon(Icons.menu)),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Hello Nazmul',style: GoogleFonts.poppins(
-              color: Colors.black,
-              fontWeight: FontWeight.bold
-            )),
-            Text('Welcome to Service 24 ',style: GoogleFonts.poppins(
-              fontSize: 14,
-              color: Colors.black,
-              fontWeight: FontWeight.w500
-            )),
+            Text(
+              'Hello Nazmul',
+              style: GoogleFonts.poppins(
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            Text(
+              'Welcome to Service 24 ',
+              style: GoogleFonts.poppins(
+                fontSize: 14,
+                color: Colors.black,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
           ],
         ),
         actions: [
@@ -66,9 +85,102 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             spacing: 10,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomSearchBar(),
               CustomBannerSlider(),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MediumText(
+                    text: 'Popular Categories',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    letterSpacing: 0,
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    child: Row(
+                      children: [
+                        Text(
+                          'SeeAll',
+                          style: GoogleFonts.poppins(
+                            color: AppColors.primaryColor,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Icon(Icons.arrow_right),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: categories.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.95,
+                ),
+                itemBuilder: (context, index) {
+                  return CustomCategoryCard(
+                    icon: categories[index]['icon'],
+                    title: categories[index]['name'],
+                    onTap: () {
+                      print(categories[index]['name']);
+                    },
+                  );
+                },
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MediumText(
+                    text: 'Service Categories',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                    letterSpacing: 0,
+                  ),
+                  TextButton(
+                    onPressed: () {},
+                    child: Row(
+                      children: [
+                        Text(
+                          'SeeAll',
+                          style: GoogleFonts.poppins(
+                            color: AppColors.primaryColor,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Icon(Icons.arrow_right),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: categories.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.95,
+                ),
+                itemBuilder: (context, index) {
+                  return CustomCategoryCard(
+                    icon: categories[index]['icon'],
+                    title: categories[index]['name'],
+                    onTap: () {
+                      print(categories[index]['name']);
+                    },
+                  );
+                },
+              ),
             ],
           ),
         ),

@@ -91,7 +91,9 @@ class _CustomBannerSliderState extends State<CustomBannerSlider> {
             );
           },
         ),
+
         const SizedBox(height: 12),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
