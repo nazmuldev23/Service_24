@@ -18,7 +18,9 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
-
+        appBarTheme: AppBarThemeData(
+          backgroundColor: Colors.white
+        )
       ),
 
       home: SplashScreen(),
