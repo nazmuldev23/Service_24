@@ -10,21 +10,32 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
+        //scaffold theme
         scaffoldBackgroundColor: Colors.white,
-        appBarTheme: AppBarThemeData(
-          backgroundColor: Colors.white
-        )
+        //app bar theme
+        appBarTheme: AppBarThemeData(backgroundColor: Colors.white),
+        //text theme
+        textTheme: GoogleFonts.poppinsTextTheme().copyWith(
+          headlineLarge: GoogleFonts.poppins(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+          titleLarge: GoogleFonts.poppins(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+          bodyLarge: GoogleFonts.poppins(fontSize: 16),
+          bodyMedium: GoogleFonts.poppins(fontSize: 14),
+        ),
       ),
 
       home: SplashScreen(),
     );
   }
 }
-

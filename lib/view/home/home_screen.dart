@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/constant/colors.dart';
 import 'package:service_24/constant/text.dart';
 import '../widget/banner_slider.dart';
 import '../widget/custom_categories_card.dart';
+import '../widget/custom_drawer.dart';
 import '../widget/search_bar.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,6 +16,8 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
   final List<Map<String, dynamic>> categories = [
     {'icon': Icons.cleaning_services, 'name': 'Cleaning'},
     {'icon': Icons.plumbing, 'name': 'Plumbing'},
@@ -28,9 +32,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: scaffoldKey,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        leading: IconButton(onPressed: (){}, icon: Icon(Icons.menu)),
+        leading: IconButton(
+          onPressed: () {
+            scaffoldKey.currentState?.openDrawer();
+            // Get.find<GlobalKey<ScaffoldState>>().currentState?.openDrawer();
+          },
+          icon: Icon(Icons.menu),
+        ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -80,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
+      drawer: const CustomDrawer(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16),
