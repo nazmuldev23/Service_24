@@ -17,11 +17,7 @@ class CustomDrawer extends StatelessWidget {
           DrawerHeader(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  AppColors.primaryColor,
-                  Colors.black87
-
-                ],
+                colors: [AppColors.primaryColor, Colors.black87],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -68,36 +64,47 @@ class CustomDrawer extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.home, color: AppColors.primaryColor),
             title: Text('Home', style: Theme.of(context).textTheme.titleMedium),
+            trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () {
               Navigator.pop(context);
             },
           ),
           ListTile(
-            leading: const Icon(Icons.person,color: AppColors.primaryColor),
+            leading: const Icon(Icons.language, color: AppColors.primaryColor),
             title: Text(
-              'Profile',
+              'App Language',
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            onTap: () {
-              Navigator.pop(context);
-            },
+            subtitle: Text(
+              'English',
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontSize: 12),
+            ),
+            trailing: const Icon(Icons.chevron_right, size: 20),
+            onTap: () {},
           ),
           ListTile(
-            leading: const Icon(Icons.settings,color: AppColors.primaryColor),
+            leading: const Icon(Icons.settings, color: AppColors.primaryColor),
             title: Text(
               'Settings',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () {
-              Get.to(()=>SettingsScreen());
+              Get.to(() => SettingsScreen());
             },
           ),
           ListTile(
-            leading: const Icon(Icons.support_agent_outlined,color: AppColors.primaryColor),
+            leading: const Icon(
+              Icons.support_agent_outlined,
+              color: AppColors.primaryColor,
+            ),
             title: Text(
               'Help & Support',
               style: Theme.of(context).textTheme.titleMedium,
             ),
+            trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () {
               Navigator.pop(context);
             },
