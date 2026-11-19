@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:service_24/view/settings/settings_screen.dart';
 
 import '../../constant/colors.dart';
 
@@ -65,7 +67,7 @@ class CustomDrawer extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.home, color: AppColors.primaryColor),
-            title: Text('Home', style: Theme.of(context).textTheme.titleLarge),
+            title: Text('Home', style: Theme.of(context).textTheme.titleMedium),
             onTap: () {
               Navigator.pop(context);
             },
@@ -74,7 +76,7 @@ class CustomDrawer extends StatelessWidget {
             leading: const Icon(Icons.person,color: AppColors.primaryColor),
             title: Text(
               'Profile',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             onTap: () {
               Navigator.pop(context);
@@ -84,17 +86,17 @@ class CustomDrawer extends StatelessWidget {
             leading: const Icon(Icons.settings,color: AppColors.primaryColor),
             title: Text(
               'Settings',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             onTap: () {
-              Navigator.pop(context);
+              Get.to(()=>SettingsScreen());
             },
           ),
           ListTile(
             leading: const Icon(Icons.support_agent_outlined,color: AppColors.primaryColor),
             title: Text(
               'Help & Support',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             onTap: () {
               Navigator.pop(context);
@@ -104,7 +106,7 @@ class CustomDrawer extends StatelessWidget {
             leading: const Icon(Icons.logout, color: Colors.red),
             title: Text(
               'Logout',
-              style: Theme.of(context).textTheme.titleLarge,
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             onTap: () {
               Navigator.pop(context);

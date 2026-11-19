@@ -27,8 +27,12 @@ class MyApp extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
           titleLarge: GoogleFonts.poppins(
-            fontSize: 16,
+            fontSize: 20,
             fontWeight: FontWeight.w600,
+          ),
+          titleMedium: GoogleFonts.poppins(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
           ),
           bodyLarge: GoogleFonts.poppins(fontSize: 16),
           bodyMedium: GoogleFonts.poppins(fontSize: 14),
