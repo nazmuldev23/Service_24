@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/view/settings/settings_screen.dart';
 
 import '../../constant/colors.dart';
+import '../my_bookings/my_bookings_screen.dart';
 
 class CustomDrawer extends StatelessWidget {
   const CustomDrawer({super.key});
@@ -62,14 +63,6 @@ class CustomDrawer extends StatelessWidget {
             ),
           ),
           ListTile(
-            leading: const Icon(Icons.home, color: AppColors.primaryColor),
-            title: Text('Home', style: Theme.of(context).textTheme.titleMedium),
-            trailing: const Icon(Icons.chevron_right, size: 20),
-            onTap: () {
-              Navigator.pop(context);
-            },
-          ),
-          ListTile(
             leading: const Icon(Icons.language, color: AppColors.primaryColor),
             title: Text(
               'App Language',
@@ -83,6 +76,14 @@ class CustomDrawer extends StatelessWidget {
             ),
             trailing: const Icon(Icons.chevron_right, size: 20),
             onTap: () {},
+          ),
+          ListTile(
+            leading: const Icon(Icons.event_available, color: AppColors.primaryColor),
+            title: Text('My Bookings', style: Theme.of(context).textTheme.titleMedium),
+            trailing: const Icon(Icons.chevron_right, size: 20),
+            onTap: () {
+              Get.to(()=>MyBookingsScreen());
+            },
           ),
           ListTile(
             leading: const Icon(Icons.settings, color: AppColors.primaryColor),

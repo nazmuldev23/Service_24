@@ -43,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
         shape: const CircleBorder(),
         backgroundColor: currentIndex == 4
             ? Colors.black
-            : AppColors.primaryColor.withValues(alpha: 0.6),
+            : Color(0xFF16A34A),
 
         foregroundColor: currentIndex == 4
             ? Colors.white
@@ -55,7 +55,7 @@ class _MainScreenState extends State<MainScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
       bottomNavigationBar: AnimatedBottomNavigationBar(
-        backgroundColor: AppColors.primaryColor.withValues(alpha: 0.6),
+        backgroundColor: Color(0xFF16A34A),
         icons: iconList,
         activeColor: Colors.black,
         inactiveColor: Colors.white,
