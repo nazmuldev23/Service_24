@@ -109,6 +109,33 @@ class CustomDrawer extends StatelessWidget {
               Navigator.pop(context);
             },
           ),
+          // About App
+          ListTile(
+            leading: const Icon(
+              Icons.info_outline,
+              color: AppColors.primaryColor,
+            ),
+            title: Text(
+              'About App',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            trailing: const Icon(Icons.chevron_right, size: 20),
+            onTap: () {},
+          ),
+
+          // Terms & Conditions
+          ListTile(
+            leading: const Icon(
+              Icons.verified_user_outlined,
+              color: AppColors.primaryColor,
+            ),
+            title: Text(
+              'Terms & Conditions',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            trailing: const Icon(Icons.chevron_right, size: 20),
+            onTap: () {},
+          ),
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
             title: Text(

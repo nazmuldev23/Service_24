@@ -19,8 +19,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F9FA),
-
+      //app bar
       appBar: AppBar(
         title: const Text(
           'Settings',
@@ -32,7 +31,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
       ),
-
+      //body
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Container(
@@ -47,34 +46,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
           ),
-
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-
-              // App Language
-              ListTile(
-                leading: const Icon(
-                  Icons.language,
-                  color: AppColors.primaryColor
-                ),
-                title: Text(
-                  'App Language',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                subtitle: Text(
-                  'English',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 12),
-                ),
-                trailing: const Icon(
-                  Icons.chevron_right,
-                  size: 20,
-                ),
-                onTap: () {},
-              ),
-
-              const Divider(height: 1, indent: 16, endIndent: 16),
-
               // Notifications
               SwitchListTile(
                 secondary: const Icon(
@@ -160,41 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               const Divider(height: 1, indent: 16, endIndent: 16),
 
-              // About App
-              ListTile(
-                leading: const Icon(
-                  Icons.info_outline,
-                    color: AppColors.primaryColor
-                ),
-                title: Text(
-                  'About App',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                trailing: const Icon(
-                  Icons.chevron_right,
-                  size: 20,
-                ),
-                onTap: () {},
-              ),
 
-              const Divider(height: 1, indent: 16, endIndent: 16),
-
-              // Terms & Conditions
-              ListTile(
-                leading: const Icon(
-                  Icons.verified_user_outlined,
-                    color: AppColors.primaryColor
-                ),
-                title: Text(
-                  'Terms & Conditions',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                trailing: const Icon(
-                  Icons.chevron_right,
-                  size: 20,
-                ),
-                onTap: () {},
-              ),
 
             ],
           ),
