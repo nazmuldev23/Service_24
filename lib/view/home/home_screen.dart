@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/constant/colors.dart';
 import 'package:service_24/constant/text.dart';
+import 'package:service_24/view/notification/notifications_screen.dart';
 import '../widget/banner_slider.dart';
 import '../widget/custom_categories_card.dart';
 import '../widget/custom_drawer.dart';
@@ -68,18 +69,17 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                const Icon(
-                  Icons.notifications_none_outlined,
-                  color: Colors.black,
-                  size: 28,
-                ),
+                IconButton(onPressed: (){
+                  Get.to(()=>NotificationsScreen());
+                }, icon: Icon(Icons.notifications_none_outlined, color: Colors.black,size:28)),
+                
 
                 Positioned(
-                  right: 5,
-                  top: 5,
+                  right: 15,
+                  top: 15,
                   child: Container(
-                    height: 5,
-                    width: 5,
+                    height: 6,
+                    width: 6,
                     decoration: const BoxDecoration(
                       color: Colors.red,
                       shape: BoxShape.circle,
