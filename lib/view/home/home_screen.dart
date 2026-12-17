@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:service_24/constant/colors.dart';
 import 'package:service_24/constant/text.dart';
+import 'package:service_24/view/home/choose_providers_screen.dart';
 import 'package:service_24/view/notification/notifications_screen.dart';
 import '../widget/banner_slider.dart';
 import '../widget/custom_categories_card.dart';
@@ -142,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: categories[index]['icon'],
                     title: categories[index]['name'],
                     onTap: () {
-                      print(categories[index]['name']);
+                      Get.to(()=>ChooseProvidersScreen(title: categories[index]['name'],));
                     },
                   );
                 },

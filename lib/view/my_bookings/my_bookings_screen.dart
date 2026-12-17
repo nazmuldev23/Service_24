@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import '../widget/booking_filter.dart';
-
 class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
 
