@@ -20,6 +20,8 @@ dependencies:
   google_fonts: ^8.1.0
   animated_bottom_navigation_bar: ^1.4.1
   carousel_slider: ^5.1.2
+  geolocator: ^14.0.2
+  geocoding: ^5.0.1
 
 
 

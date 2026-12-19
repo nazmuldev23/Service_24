@@ -1,13 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:service_24/view/home/booking_service.dart';
 
 import '../../constant/colors.dart';
 import '../widget/Custom_button.dart';
 
-class ServiceDetailsScreen extends StatelessWidget {
+class ServiceDetailsScreen extends StatefulWidget {
   const ServiceDetailsScreen({super.key});
 
   static const Color primaryColor = Color(0xFF00C853);
+
+  @override
+  State<ServiceDetailsScreen> createState() => _ServiceDetailsScreenState();
+
+  static Widget _serviceItem(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Row(
+        children: [
+          const Icon(Icons.check_circle, color: primaryColor, size: 19),
+          const SizedBox(width: 9),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 16, color: Colors.black87),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ServiceDetailsScreenState extends State<ServiceDetailsScreen> {
+
+  bool isFavorite = false;
 
   @override
   Widget build(BuildContext context) {
@@ -42,28 +67,26 @@ class ServiceDetailsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                //
-                // // Share Button
-                // Positioned(
-                //   top: 15,
-                //   right: 15,
-                //   child: CircleAvatar(
-                //     backgroundColor: Colors.black54,
-                //     child: IconButton(
-                //       onPressed: () {
-                //         ScaffoldMessenger.of(context).showSnackBar(
-                //           const SnackBar(
-                //             content: Text('Share service'),
-                //           ),
-                //         );
-                //       },
-                //       icon: const Icon(
-                //         Icons.share,
-                //         color: Colors.white,
-                //       ),
-                //     ),
-                //   ),
-                // ),
+
+                // Favorite Button
+                Positioned(
+                  top: 15,
+                  right: 15,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.black54,
+                    child: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          isFavorite = !isFavorite;
+                        });
+                      },
+                      icon: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: isFavorite ? Colors.red : Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
 
@@ -130,9 +153,9 @@ class ServiceDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 15),
 
                   // Service List
-                  _serviceItem('AC Repair'),
-                  _serviceItem('AC Cleaning'),
-                  _serviceItem('AC Installation'),
+                  ServiceDetailsScreen._serviceItem('AC Repair'),
+                  ServiceDetailsScreen._serviceItem('AC Cleaning'),
+                  ServiceDetailsScreen._serviceItem('AC Installation'),
 
                   const SizedBox(height: 15),
 
@@ -154,29 +177,16 @@ class ServiceDetailsScreen extends StatelessWidget {
                   const SizedBox(height: 18),
 
                   // Book Now Button
-                  CustomButton(text: 'Book Now', onTap: () {}),
+                  CustomButton(text: 'Book Now', onTap: () {
+                    Get.to(
+                        () => BookingService(),
+                  );
+                  }),
                 ],
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  // Service Item Widget
-  static Widget _serviceItem(String title) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
-      child: Row(
-        children: [
-          const Icon(Icons.check_circle, color: primaryColor, size: 19),
-          const SizedBox(width: 9),
-          Text(
-            title,
-            style: const TextStyle(fontSize: 16, color: Colors.black87),
-          ),
-        ],
       ),
     );
   }
